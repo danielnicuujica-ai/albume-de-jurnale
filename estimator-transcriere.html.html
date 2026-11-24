@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimator Transcriere Audio & Tastare în Română | Albume de Jurnale</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .top-nav {
+      margin-bottom: 20px;
+    }
+    .top-nav a {
+      text-decoration: none;
+      color: #1a56db;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 1.65rem;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #4b5563;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #fff;
+    }
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #1a56db;
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+    }
+    .result-box {
+      background-color: #eef6ff;
+      border-left: 5px solid #1a56db;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+    .result-box h2 {
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #dbeafe;
+      font-size: 1.05rem;
+    }
+    .result-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #111827;
+      padding-top: 10px;
+    }
+    .cta-button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #1dbf73;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      padding: 15px 20px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+      margin-bottom: 12px;
+    }
+    .cta-button:hover {
+      background-color: #19a463;
+    }
+    .email-button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #1a56db;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      padding: 15px 20px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .email-button:hover {
+      background-color: #1646b3;
+    }
+    .note {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html">← Înapoi la Albume de Jurnale</a>
+    </div>
+
+    <h1>Estimator Transcriere Audio & Tastare (Română)</h1>
+    <p class="subtitle">Calculează rapid costul estimativ și timpul de livrare pentru transcrierea înregistrărilor audio/video sau tastarea documentelor în limba română.</p>
+
+    <div class="form-group">
+      <label for="tipServiciu">1. Alege tipul serviciului:</label>
+      <select id="tipServiciu" onchange="actualizeazaEticheta(); calculeazaEstimare();">
+        <option value="transcriere">Transcriere audio / video în română (calcul la minut)</option>
+        <option value="tastare">Tastare / tehnoredactare texte din PDF sau poze (calcul la pagină)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label id="etichetaCantitate" for="cantitate">2. Durata înregistrării (minute):</label>
+      <input type="number" id="cantitate" value="30" min="1" max="1000" oninput="calculeazaEstimare()">
+    </div>
+
+    <div class="form-group">
+      <label for="calitate">3. Claritatea materialului / grad de dificultate:</label>
+      <select id="calitate" onchange="calculeazaEstimare()">
+        <option value="1">Standard (sunet clar / text ușor de citit)</option>
+        <option value="1.25">Mediu (2-3 vorbitori sau zgomot de fundal ușor, +25%)</option>
+        <option value="1.5">Dificil (sunet slab, termeni tehnici sau scris de mână, +50%)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="urgenta">4. Termen de livrare dorit:</label>
+      <select id="urgenta" onchange="calculeazaEstimare()">
+        <option value="1">Normal (1 – 3 zile lucrătoare)</option>
+        <option value="1.3">Rapid / Urgență (în 24 de ore, +30%)</option>
+      </select>
+    </div>
+
+    <div class="result-box">
+      <h2>Estimare orientativă:</h2>
+      <div class="result-row">
+        <span>Serviciu selectat:</span>
+        <span id="rezultatServiciu">Transcriere audio (30 min)</span>
+      </div>
+      <div class="result-row">
+        <span>Timp estimat de livrare:</span>
+        <span id="rezultatTimp">1 – 2 zile</span>
+      </div>
+      <div class="result-row">
+        <span>Cost estimativ:</span>
+        <span id="rezultatPret">24 € (~120 lei)</span>
+      </div>
+    </div>
+
+    <a class="cta-button" href="https://www.fiverr.com/nicudanielujica/do-professional-romanian-audio-transcription-and-typing" target="_blank" rel="noopener">
+      Comandă acum pe Fiverr (Transcriere & Tastare Română)
+    </a>
+
+    <a id="butonEmail" class="email-button" href="mailto:danielnicuujica@gmail.com">
+      Trimite estimarea direct pe Email
+    </a>
+
+    <p class="note">
+      * Valorile afișate sunt orientative. Pentru proiecte mari sau cerințe speciale (marcaje de timp, formatare Word/Google Docs), trimite un email sau mesaj pe Fiverr înainte de comandă.
+    </p>
+  </div>
+
+  <script>
+    function actualizeazaEticheta() {
+      const tip = document.getElementById('tipServiciu').value;
+      const eticheta = document.getElementById('etichetaCantitate');
+      const inputCantitate = document.getElementById('cantitate');
+
+      if (tip === 'transcriere') {
+        eticheta.textContent = '2. Durata înregistrării (minute):';
+        inputCantitate.value = 30;
+      } else {
+        eticheta.textContent = '2. Număr estimat de pagini de tastat:';
+        inputCantitate.value = 10;
+      }
+    }
+
+    function calculeazaEstimare() {
+      const tip = document.getElementById('tipServiciu').value;
+      let cantitate = parseFloat(document.getElementById('cantitate').value);
+      const selectCalitate = document.getElementById('calitate');
+      const coefCalitate = parseFloat(selectCalitate.value);
+      const textCalitate = selectCalitate.options[selectCalitate.selectedIndex].text;
+
+      const selectUrgenta = document.getElementById('urgenta');
+      const coefUrgenta = parseFloat(selectUrgenta.value);
+      const textUrgenta = selectUrgenta.options[selectUrgenta.selectedIndex].text;
+
+      if (isNaN(cantitate) || cantitate < 1) {
+        cantitate = 1;
+      }
+
+      // Tarif de baza orientativ: 0.80 EUR / minut audio sau 1.50 EUR / pagina tastata
+      const tarifBaza = (tip === 'transcriere') ? 0.80 : 1.50;
+      let pretEuro = cantitate * tarifBaza * coefCalitate * coefUrgenta;
+      if (pretEuro < 5) {
+        pretEuro = 5; // minim comanda Fiverr
+      }
+
+      const pretRotunjitEuro = Math.round(pretEuro);
+      const pretLei = Math.round(pretRotunjitEuro * 5);
+
+      const unitateText = (tip === 'transcriere') ? `${cantitate} min` : `${cantitate} pagini`;
+      const numeServiciu = (tip === 'transcriere') ? `Transcriere audio (${unitateText})` : `Tastare documente (${unitateText})`;
+
+      let timpLivrare = '1 – 2 zile';
+      if (coefUrgenta > 1) {
+        timpLivrare = 'Sub 24 de ore (Urgență)';
+      } else if ((tip === 'transcriere' && cantitate > 90) || (tip === 'tastare' && cantitate > 30)) {
+        timpLivrare = '2 – 4 zile';
+      }
+
+      const textPret = `${pretRotunjitEuro} € (~${pretLei} lei)`;
+
+      document.getElementById('rezultatServiciu').textContent = numeServiciu;
+      document.getElementById('rezultatTimp').textContent = timpLivrare;
+      document.getElementById('rezultatPret').textContent = textPret;
+
+      // Actualizare automata a linkului mailto catre danielnicuujica@gmail.com
+      const subiect = encodeURIComponent(`Cerere ofertă: ${numeServiciu}`);
+      const corpMesaj = encodeURIComponent(
+        `Bună ziua,\n\n` +
+        `Doresc o ofertă pentru următorul serviciu calculat pe pagina Albume de Jurnale:\n\n` +
+        `- Serviciu: ${numeServiciu}\n` +
+        `- Claritate / Dificultate: ${textCalitate}\n` +
+        `- Termen dorit: ${textUrgenta} (estimat: ${timpLivrare})\n` +
+        `- Cost estimativ afișat: ${textPret}\n\n` +
+        `Detalii suplimentare despre materialul meu:\n[Scrie aici câteva detalii sau atașează un exemplu]\n\n` +
+        `Mulțumesc!`
+      );
+
+      document.getElementById('butonEmail').href = `mailto:danielnicuujica@gmail.com?subject=${subiect}&body=${corpMesaj}`;
+    }
+
+    calculeazaEstimare();
+  </script>
+
+</body>
+</html>
