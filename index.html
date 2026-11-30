@@ -428,20 +428,56 @@
   .link-secundar:hover {
     text-decoration: underline;
   }
+#lista-recomandari {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 28px;
+}
+
+.card-recomandare {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-recomandare small {
+  display: inline-block;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.card-recomandare h3 {
+  margin: 4px 0 8px 0;
+}
+
+.card-recomandare p {
+  margin: 0 0 12px 0;
+}
+
+.card-recomandare a {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: underline;
+}
   </style>
 </head>
 <body>
 <header>
-    <div class="header-inner">
+<div class="header-inner">
       <div class="top-bar">
         <div class="marca">Albume de Jurnale</div>
         <div class="teme-grup" id="lista-teme">
           <span>Temă:</span>
+          <button type="button" class="btn-tema" data-tema="clasic">Clasic</button>
+          <button type="button" class="btn-tema" data-tema="inchis">Închis</button>
         </div>
       </div>
 
       <img src="banner-albume.jpg" alt="Albume de Jurnale" class="banner-sus">
-
       <h1>Ghid de Sezon Rece: Îngrijire Personală și Igienă & Grădinărit și Unelte</h1>
       <p class="descriere-header">Recomandări practice pentru îngrijirea corporală, a tenului și igiena zilnică pe timp de iarnă, alături de sfaturi utile pentru grădinărit, curte și alegerea uneltelor potrivite.</p>
 
@@ -531,16 +567,21 @@
       <div class="box-servicii">
         <h3>Servicii de introducere date, redactare și organizare documente (prin Fiverr)</h3>
         <p><strong>Ce este Fiverr?</strong> Este o platformă online cunoscută unde poți comanda servicii punctuale, clare și bine organizate, fără bătăi de cap.</p>
-        <p style="margin-top: 8px;"><strong>Cu ce te pot ajuta concret:</strong> introducere și ordonare de date, tastare/redactare texte, formatare și curățare documente, livrate ordonat și la termen.</p>
-<a class="link-oferta" href="https://www.fiverr.com/nicudanielujica/do-professional-romanian-audio-transcription-and-typing" target="_blank" rel="noopener noreferrer">Vezi serviciul de transcriere și tastare pe Fiverr →</a>
-              </div>
+      <p style="margin-top: 8px;"><strong>Cu ce te pot ajuta concret:</strong> introducere și ordonare de date, tastare/redactare texte, formatare și curățare documente, livrate ordonat și la termen.</p>
+        <a class="link-oferta" href="https://www.fiverr.com/nicudanielujica/do-professional-romanian-audio-transcription-and-typing" target="_blank" rel="noopener noreferrer">Vezi serviciul de transcriere și tastare pe Fiverr →</a>
+        <a class="link-oferta" href="estimator-transcriere.html">Deschide estimatorul de transcriere →</a>
+      </div>
+    </section>
+
+    <section id="recomandari">
+      <h2>Recomandări utile</h2>
+      <div id="lista-recomandari"></div>
     </section>
    </main>
 
   <footer>
     <p><strong>Albume DeJurnale</strong> — Pagină de prezentare și recomandări. Unele linkuri sunt de afiliere și pot genera comision fără costuri suplimentare pentru cumpărător.</p>
-  </footer>
-
+  </footer>  
   <script>
     const temeDisponibile = [
       { id: 'verde', eticheta: 'Gospodărie', clasa: '' },
@@ -625,7 +666,66 @@
 
       document.getElementById('text-intrebare').value = '';
     }
-  </script>
+</script>
+<script src="recomandari.js"></script>
+<script>
+(function () {
+  const container = document.getElementById("lista-recomandari");
+  if (!container || !Array.isArray(RECOMANDARI)) return;
 
-</body>
+  const amp = String.fromCharCode(38);
+  const lt = String.fromCharCode(60);
+  const gt = String.fromCharCode(62);
+  const quot = String.fromCharCode(34);
+
+  const escapeHTML = (str) =>
+    String(str || "")
+      .replaceAll(amp, amp + "amp;")
+      .replaceAll(lt, amp + "lt;")
+      .replaceAll(gt, amp + "gt;")
+      .replaceAll(quot, amp + "quot;");
+
+  container.innerHTML = RECOMANDARI.map((item) => `
+    <article class="card-recomandare">
+      <small>${escapeHTML(item.categorie)}</small>
+      <h3>${escapeHTML(item.titlu)}</h3>
+      <p>${escapeHTML(item.descriere)}</p>
+      <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.textLink || "Vezi detalii")}</a>
+    </article>
+  `).join("");
+})();
+</script>
+<script>
+  (function () {
+    const temeDisponibile = [
+      "tema-luminos",
+      "tema-seara",
+      "tema-cosmetica",
+      "tema-lemn",
+      "tema-pin"
+    ];
+
+    function aplicaTema(numeTema, butonActiv) {
+      if (!numeTema) return;
+      document.body.classList.remove(...temeDisponibile);
+      document.body.classList.add(numeTema);
+
+      document.querySelectorAll(".btn-tema").forEach((btn) => {
+        btn.classList.toggle("activ", btn === butonActiv || btn.getAttribute("data-tema") === numeTema);
+      });
+    }
+
+    document.querySelectorAll(".btn-tema").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        aplicaTema(btn.getAttribute("data-tema"), btn);
+      });
+    });
+
+    const butonInitial = document.querySelector(".btn-tema.activ") || document.querySelector(".btn-tema");
+    if (butonInitial) {
+      aplicaTema(butonInitial.getAttribute("data-tema"), butonInitial);
+    }
+  })();
+</script>
+  </body>
 </html>
