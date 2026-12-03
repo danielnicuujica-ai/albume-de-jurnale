@@ -494,6 +494,15 @@
         <a class="btn-blog" href="https://ghidjurnaldecasa.blogspot.com/" target="_blank" rel="noopener noreferrer">Jurnal de Casă (Casă & Confort)</a>
   
       </div>
+<div class="bara-share" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;">
+    <a class="btn-blog" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdanielnicuujica-ai.github.io%2Falbume-de-jurnale%2F" target="_blank" rel="noopener noreferrer">Distribuie pe Facebook</a>
+    <a class="btn-blog" href="https://api.whatsapp.com/send?text=Albume%20de%20Jurnale%20-%20https%3A%2F%2Fdanielnicuujica-ai.github.io%2Falbume-de-jurnale%2F" target="_blank" rel="noopener noreferrer">Trimite pe WhatsApp</a>
+    <button type="button" class="btn-blog" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Link copiat!';">Copiază linkul</button>
+  </div>
+
+  <div style="margin: 14px 0;">
+    <input type="search" id="cautare-carduri" placeholder="Caută rapid pe pagină (ex. casă, auto, ten, grădină)..." style="width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px;">
+  </div>
       <p class="descriere-header" style="margin-top: 10px; font-size: 13.5px; opacity: 0.9;">După aceste butoane te așteaptă produsele dorite pentru îngrijire personală și igienă, cât și produse pentru îngrijirea grădinii și a uneltelor.</p>
      </div>
   </header>
@@ -604,6 +613,23 @@
       <h2>Recomandări utile</h2>
       <div id="lista-recomandari"></div>
     </section>
+<nav class="card" aria-label="Navigare rapidă">
+    <h2>Navigare rapidă</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+      <a class="btn-blog" href="estimator-transcriere.html">Estimator transcriere</a>
+      <a class="btn-blog" href="https://jurnalautomoto.blogspot.com/" target="_blank" rel="noopener noreferrer">JurnalAutoMoto</a>
+      <a class="btn-blog" href="https://ghidjurnaldeten.blogspot.com/" target="_blank" rel="noopener noreferrer">JurnalDeTen</a>
+      <a class="btn-blog" href="https://jurnaluldegradina.blogspot.com/" target="_blank" rel="noopener noreferrer">JurnalDeGrădină</a>
+      <a class="btn-blog" href="https://ghidjurnaldecasa.blogspot.com/" target="_blank" rel="noopener noreferrer">Jurnal de Casă</a>
+    </div>
+  </nav>
+
+  <section class="card">
+    <h2>Transparență și afiliere</h2>
+    <p>
+      Unele recomandări de pe această pagină și de pe jurnalele asociate conțin linkuri de afiliere. Dacă alegi să cumperi un produs prin aceste linkuri, prețul rămâne același pentru tine, iar proiectul poate primi un mic comision. Detaliile complete sunt disponibile în pagina de politici de pe fiecare jurnal.
+    </p>
+  </section>
    </main>
 
   <footer>
@@ -754,5 +780,19 @@
     }
   })();
 </script>
+<button type="button" id="btn-sus" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="position: fixed; right: 18px; bottom: 18px; padding: 10px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 999;">↑ Sus</button>
+
+  <script>
+    const inputCautare = document.getElementById('cautare-carduri');
+    if (inputCautare) {
+      inputCautare.addEventListener('input', function () {
+        const termen = this.value.toLowerCase().trim();
+        document.querySelectorAll('section.card').forEach(function (card) {
+          const textCard = card.textContent.toLowerCase();
+          card.style.display = textCard.includes(termen) ? '' : 'none';
+        });
+      });
+    }
+  </script>
   </body>
 </html>
