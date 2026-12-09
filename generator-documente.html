@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Documente Uzuale & Cereri – Completare Online și PDF</title>
+  <meta name="description" content="Generează gratuit și tipărește instant cereri către primărie sau instituții, contract de comodat auto, declarație pe propria răspundere și proces-verbal." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #16a34a;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    body[data-theme="forest"] {
+      --bg: #f2f7f4;
+      --surface: #ffffff;
+      --text: #183024;
+      --muted: #4b6b5a;
+      --border: #bfd4c8;
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #ecfdf5;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: #0c4a6e;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn, .nav-link {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover, .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .section-divider {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      margin: 14px 0 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg);
+    }
+
+    .badge-ok {
+      display: inline-block;
+      align-self: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* Foaia A4 de previzualizare */
+    .paper-sheet {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 36px 40px;
+      min-height: 620px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Reguli pentru tipărire / PDF curat */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      header, .editor-card, .no-print, footer {
+        display: none !important;
+      }
+      .container, .layout, .preview-card {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .paper-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 15mm 18mm !important;
+        min-height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="default">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Generator Documente Uzuale & Cereri</h1>
+        <p>Completează datele, previzualizează foaia A4 și tipărește sau salvează ca PDF.</p>
+      </div>
+      <div class="header-actions">
+        <a class="nav-link" href="https://danielnicuujica-ai.github.io/albume-de-jurnale/" target="_blank" rel="noopener">← Albume de Jurnale</a>
+        <button class="theme-btn" onclick="setTheme('default')">Albastru</button>
+        <button class="theme-btn" onclick="setTheme('forest')">Verde</button>
+        <button class="theme-btn" onclick="setTheme('dark')">Întunecat</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- COLOANA STÂNGA: FORMULAR -->
+      <section class="card editor-card">
+        <h2>1. Alege Tipul de Document & Completează</h2>
+
+        <div class="form-group">
+          <label for="docType">Tip document</label>
+          <select id="docType" onchange="toggleFields(); renderDocument();">
+            <option value="cerere" selected>Cerere generală (Primărie / Instituții / Utilități)</option>
+            <option value="comodat">Contract de comodat auto (Împrumut mașină)</option>
+            <option value="declaratie">Declarație pe propria răspundere</option>
+            <option value="pv">Proces-verbal de predare-primire</option>
+          </select>
+        </div>
+
+        <div class="section-divider">Datele tale (Solicitant / Proprietar / Declarant)</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nume1">Nume și prenume</label>
+            <input type="text" id="nume1" placeholder="ex: Popescu Ion" oninput="renderDocument()" />
+          </div>
+          <div class="form-group">
+            <label for="cnp1">CNP / Serie și Nr. CI</label>
+            <input type="text" id="cnp1" placeholder="ex: CI seria MS nr. 123456" oninput="renderDocument()" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adresa1">Domiciliu (Localitate, Stradă, Nr.)</label>
+            <input type="text" id="adresa1" placeholder="ex: Com. Stânceni, nr. 10, jud. Mureș" oninput="renderDocument()" />
+          </div>
+          <div class="form-group">
+            <label for="telefon1">Telefon / Email (opțional)</label>
+            <input type="text" id="telefon1" placeholder="ex: 07xx xxx xxx" oninput="renderDocument()" />
+          </div>
+        </div>
+
+        <!-- Câmpuri specifice Cerere -->
+        <div id="fields-cerere">
+          <div class="section-divider">Detalii Cerere</div>
+          <div class="form-group">
+            <label for="destinatar">Către (Instituția / Conducerea)</label>
+            <input type="text" id="destinatar" placeholder="ex: Domnului Primar al Comunei Stânceni" oninput="renderDocument()" />
+          </div>
+          <div class="form-group">
+            <label for="obiectCerere">Ce soliciți concret</label>
+            <textarea id="obiectCerere" rows="4" placeholder="ex: eliberarea unei adeverințe din Registrul Agricol necesară la..." oninput="renderDocument()"></textarea>
+          </div>
+        </div>
+
+        <!-- Câmpuri specifice Comodat Auto -->
+        <div id="fields-comodat" style="display:none;">
+          <div class="section-divider">Date Comodatar (Persoana care folosește mașina)</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nume2">Nume și prenume comodatar</label>
+              <input type="text" id="nume2" placeholder="ex: Ionescu Maria" oninput="renderDocument()" />
+            </div>
+            <div class="form-group">
+              <label for="cnp2">CNP / Serie și Nr. CI comodatar</label>
+              <input type="text" id="cnp2" placeholder="ex: CI seria MS nr. 654321" oninput="renderDocument()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adresa2">Domiciliu comodatar</label>
+            <input type="text" id="adresa2" placeholder="ex: Mun. Reghin, str. Principală nr. 5" oninput="renderDocument()" />
+          </div>
+
+          <div class="section-divider">Date Autoturism & Durată</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="autoMarca">Marcă, Model & Nr. Înmatriculare</label>
+              <input type="text" id="autoMarca" placeholder="ex: Dacia Duster, MS-01-ABC" oninput="renderDocument()" />
+            </div>
+            <div class="form-group">
+              <label for="autoVin">Serie șasiu (VIN)</label>
+              <input type="text" id="autoVin" placeholder="ex: UU1HSD..." oninput="renderDocument()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="durataComodat">Perioadă împrumut</label>
+            <input type="text" id="durataComodat" placeholder="ex: 1 an, începând cu data semnării (în țară și străinătate)" oninput="renderDocument()" />
+          </div>
+        </div>
+
+        <!-- Câmpuri specifice Declarație -->
+        <div id="fields-declaratie" style="display:none;">
+          <div class="section-divider">Conținut Declarație</div>
+          <div class="form-group">
+            <label for="textDeclaratie">Declar pe propria răspundere că:</label>
+            <textarea id="textDeclaratie" rows="4" placeholder="ex: nu dețin alte venituri impozabile și informațiile furnizate în dosarul depus sunt reale..." oninput="renderDocument()"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="scopDeclaratie">Scopul declarației (îmi servește la)</label>
+            <input type="text" id="scopDeclaratie" placeholder="ex: completarea dosarului depus la..." oninput="renderDocument()" />
+          </div>
+        </div>
+
+        <!-- Câmpuri specifice Proces-Verbal -->
+        <div id="fields-pv" style="display:none;">
+          <div class="section-divider">Detalii Predare-Primire</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="primitorNume">Primitor (Nume / Funcție / Firmă)</label>
+              <input type="text" id="primitorNume" placeholder="ex: Vasilescu Andrei" oninput="renderDocument()" />
+            </div>
+            <div class="form-group">
+              <label for="primitorAct">Act identitate / Date primitor</label>
+              <input type="text" id="primitorAct" placeholder="ex: CI seria MS nr. 987654" oninput="renderDocument()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bunuriPredate">Bunuri / Documente predate (descriere, stare, cantitate)</label>
+            <textarea id="bunuriPredate" rows="4" placeholder="ex: 1. Laptop Lenovo...
+2. Chei acces birou (2 bucăți)..." oninput="renderDocument()"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="docDate">Data documentului</label>
+          <input type="text" id="docDate" oninput="renderDocument()" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="window.print()">Tipărește / Salvează PDF</button>
+          <button class="btn btn-outline" onclick="copyDocument()">Copiază textul</button>
+          <button class="btn btn-outline" onclick="resetForm()">Golește câmpurile</button>
+          <span class="badge-ok" id="copyStatus"></span>
+        </div>
+
+        <p class="privacy-note">Confidențialitate 100%: datele introduse rămân doar în browserul tău și nu sunt trimise pe niciun server.</p>
+      </section>
+
+      <!-- COLOANA DREAPTA: PREVIZUALIZARE A4 -->
+      <section class="card preview-card">
+        <h2 class="no-print">2. Previzualizare Document (Format A4)</h2>
+        <div class="paper-sheet" id="paperPreview"></div>
+      </section>
+    </div>
+
+    <footer>
+      Parte din rețeaua <a href="https://danielnicuujica-ai.github.io/albume-de-jurnale/" target="_blank" rel="noopener">Albume de Jurnale</a> • Modele orientative pentru uz administrativ și personal.
+    </footer>
+  </div>
+
+  <script>
+    function setTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('doc_gen_theme', themeName);
+    }
+
+    (function init() {
+      const saved = localStorage.getItem('doc_gen_theme');
+      if (saved) document.body.setAttribute('data-theme', saved);
+
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yyyy = today.getFullYear();
+      document.getElementById('docDate').value = `${dd}.${mm}.${yyyy}`;
+
+      toggleFields();
+      renderDocument();
+    })();
+
+    function toggleFields() {
+      const type = document.getElementById('docType').value;
+      document.getElementById('fields-cerere').style.display = type === 'cerere' ? 'block' : 'none';
+      document.getElementById('fields-comodat').style.display = type === 'comodat' ? 'block' : 'none';
+      document.getElementById('fields-declaratie').style.display = type === 'declaratie' ? 'block' : 'none';
+      document.getElementById('fields-pv').style.display = type === 'pv' ? 'block' : 'none';
+    }
+
+    function val(id, fallback) {
+      const v = document.getElementById(id).value.trim();
+      return v ? v : fallback;
+    }
+
+    function renderDocument() {
+      const type = document.getElementById('docType').value;
+      const nume1 = val('nume1', '[Nume și Prenume]');
+      const cnp1 = val('cnp1', '[CNP / Serie și Nr. CI]');
+      const adresa1 = val('adresa1', '[Adresa de domiciliu]');
+      const tel1 = document.getElementById('telefon1').value.trim();
+      const telLine = tel1 ? `, date de contact: ${tel1}` : '';
+      const dataDoc = val('docDate', '[Data]');
+
+      let content = '';
+
+      if (type === 'cerere') {
+        const destinatar = val('destinatar', '[Către Instituția / Conducerea]');
+        const obiect = val('obiectCerere', '[Descrierea solicitării...]');
+
+        content =
+`${destinatar},
+
+
+Subsemnatul/a ${nume1}, domiciliat/ă în ${adresa1}, identificat/ă cu ${cnp1}${telLine}, vă rog să binevoiți a-mi aproba următoarea solicitare:
+
+${obiect}
+
+Anexez prezentei cereri documentele justificative necesare (după caz).
+
+Vă mulțumesc!
+
+
+Data: ${dataDoc}                                          Semnătura,
+                                                        ______________________`;
+      } else if (type === 'comodat') {
+        const nume2 = val('nume2', '[Nume și Prenume Comodatar]');
+        const cnp2 = val('cnp2', '[CNP / Serie și Nr. CI Comodatar]');
+        const adresa2 = val('adresa2', '[Domiciliu Comodatar]');
+        const autoMarca = val('autoMarca', '[Marcă, Model, Nr. Înmatriculare]');
+        const autoVin = val('autoVin', '[Serie Șasiu VIN]');
+        const durata = val('durataComodat', '1 an de la data semnării, pe teritoriul României și în străinătate');
+
+        content =
+`CONTRACT DE COMODAT AUTO
+Încheiat astăzi, ${dataDoc}
+
+
+I. PĂRȚILE CONTRACTANTE
+
+1. ${nume1}, cu domiciliul în ${adresa1}, identificat/ă cu ${cnp1}${telLine}, în calitate de COMODANT (proprietar),
+și
+2. ${nume2}, cu domiciliul în ${adresa2}, identificat/ă cu ${cnp2}, în calitate de COMODATAR (utilizator).
+
+II. OBIECTUL CONTRACTULUI
+
+Art. 1. Comodantul dă spre folosință gratuită Comodatarului autoturismul proprietate personală: ${autoMarca}, serie șasiu (VIN) ${autoVin}, aflat în stare bună de funcționare, împreună cu documentele aferente (certificat de înmatriculare, poliță RCA, inspecție tehnică periodică valabilă).
+
+III. DURATA CONTRACTULUI
+
+Art. 2. Prezentul contract se încheie pe o durată de: ${durata}.
+
+IV. OBLIGAȚIILE PĂRȚILOR
+
+Art. 3. Comodatarul se obligă să folosească autoturismul ca un bun proprietar, conform destinației sale, să suporte cheltuielile curente de exploatare (combustibil, taxe de drum, eventuale amenzi de circulație) și să îl restituie la expirarea termenului sau la cererea Comodantului.
+Art. 4. Comodatarul are dreptul să utilizeze autoturismul atât pe teritoriul României, cât și în afara granițelor țării, în baza prezentului contract.
+
+Prezentul contract a fost redactat și semnat astăzi, ${dataDoc}, în 2 (două) exemplare originale, câte unul pentru fiecare parte.
+
+
+COMODANT,                                               COMODATAR,
+${nume1}                                                ${nume2}
+______________________                                  ______________________`;
+      } else if (type === 'declaratie') {
+        const textDecl = val('textDeclaratie', '[Conținutul declarației...]');
+        const scopDecl = val('scopDeclaratie', '[instituția / scopul unde se depune]');
+
+        content =
+`DECLARAȚIE PE PROPRIA RĂSPUNDERE
+
+
+Subsemnatul/a ${nume1}, domiciliat/ă în ${adresa1}, identificat/ă cu ${cnp1}${telLine}, cunoscând prevederile art. 326 din Codul Penal privind falsul în declarații, declar pe propria răspundere următoarele:
+
+${textDecl}
+
+Dau prezenta declarație spre a-mi servi la ${scopDecl}.
+
+
+Data: ${dataDoc}                                          Semnătura,
+                                                        ______________________`;
+      } else if (type === 'pv') {
+        const primitor = val('primitorNume', '[Nume și Prenume Primitor]');
+        const primitorAct = val('primitorAct', '[CNP / Serie și Nr. CI Primitor]');
+        const bunuri = val('bunuriPredate', '[Lista bunurilor / documentelor predate...]');
+
+        content =
+`PROCES-VERBAL DE PREDARE-PRIMIRE
+Încheiat astăzi, ${dataDoc}
+
+
+Subsemnații:
+1. ${nume1}, domiciliat/ă în ${adresa1}, identificat/ă cu ${cnp1}${telLine}, în calitate de PREDĂTOR,
+și
+2. ${primitor}, identificat/ă cu ${primitorAct}, în calitate de PRIMITOR,
+
+am procedat astăzi, ${dataDoc}, la predarea, respectiv primirea următoarelor bunuri / documente:
+
+${bunuri}
+
+Bunurile / documentele menționate mai sus au fost verificate și predate în stare corespunzătoare.
+
+Prezentul proces-verbal s-a încheiat în 2 (două) exemplare, câte unul pentru fiecare parte.
+
+
+AM PREDAT,                                              AM PRIMIT,
+${nume1}                                                ${primitor}
+______________________                                  ______________________`;
+      }
+
+      document.getElementById('paperPreview').textContent = content;
+    }
+
+    function copyDocument() {
+      const text = document.getElementById('paperPreview').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const status = document.getElementById('copyStatus');
+        status.textContent = '✓ Document copiat!';
+        setTimeout(() => { status.textContent = ''; }, 2000);
+      });
+    }
+
+    function resetForm() {
+      const inputs = document.querySelectorAll('.editor-card input[type="text"], .editor-card textarea');
+      inputs.forEach(el => {
+        if (el.id !== 'docDate') el.value = '';
+      });
+      renderDocument();
+    }
+  </script>
+</body>
+</html>
