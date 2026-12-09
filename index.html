@@ -556,6 +556,30 @@ footer {
   position: relative;
   z-index: 1;
 }
+/* Evidențiere suplimentară pentru caseta Navigare rapidă */
+.nav-rapida {
+  position: relative;
+  border: 2px solid #1a6b57;
+  background: linear-gradient(180deg, #f4faf7 0%, #ffffff 48%);
+  box-shadow:
+    0 12px 26px rgba(26, 107, 87, 0.14),
+    0 4px 10px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.nav-rapida::before {
+  content: "ACCES RAPID";
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #134e40;
+  background: #d8eee5;
+  border: 1px solid #a7d4c2;
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-bottom: 8px;
+}
   </style>
 </head>
 <body>
@@ -594,7 +618,7 @@ footer {
   </header>
 
   <main class="container">
-<nav class="card" aria-label="Navigare rapidă">
+<nav class="card nav-rapida" aria-label="Navigare rapidă">
   <h2>Navigare rapidă</h2>
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
     <a class="btn-blog" href="estimator-transcriere.html">Estimator transcriere</a>
