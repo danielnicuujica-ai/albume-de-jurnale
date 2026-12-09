@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Consum Auto & Estimare Materiale — Albume de Jurnale</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1a6b57;
+      --accent-dark: #134e40;
+      --border: #cbd5e1;
+      --soft: #eef5f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow:
+        0 10px 24px rgba(15, 23, 42, 0.10),
+        0 3px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    p.sub {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tab-btn,
+    .btn-primary,
+    .btn-secondary {
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.18),
+        0 6px 12px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .tab-btn {
+      background: #f8fafc;
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .tab-btn:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn:active,
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .rezultat {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid #b7d7ca;
+    }
+
+    .rezultat h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+    }
+
+    .linii {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .cutie-rez {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .cutie-rez span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .cutie-rez strong {
+      font-size: 1.15rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .nota {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="top-link" href="index.html">← Înapoi la Albume de Jurnale</a>
+
+    <section class="card">
+      <h1>Calculator Consum Auto & Estimare Materiale</h1>
+      <p class="sub">Două utilitare rapide pentru drumuri, costuri de transport și necesarul de materiale pe suprafață.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-auto" onclick="schimbaTab('auto')">1. Consum & Costuri Auto</button>
+        <button type="button" class="tab-btn" id="tab-materiale" onclick="schimbaTab('materiale')">2. Estimare Materiale</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: AUTO -->
+    <section class="card" id="panou-auto">
+      <h2>Consum și costuri auto pe rută</h2>
+      <p class="sub">Completează distanța, consumul mediu și prețul pe litru. Rezultatele se actualizează automat.</p>
+
+      <div class="grid-2">
+        <div>
+          <label for="km">Distanță (km)</label>
+          <input type="number" id="km" value="120" min="0" step="1" oninput="calculeazaAuto()" />
+        </div>
+        <div>
+          <label for="consum">Consum mediu (L / 100 km)</label>
+          <input type="number" id="consum" value="6.5" min="0" step="0.1" oninput="calculeazaAuto()" />
+        </div>
+        <div>
+          <label for="pret-litru">Preț carburant (lei / L)</label>
+          <input type="number" id="pret-litru" value="7.50" min="0" step="0.05" oninput="calculeazaAuto()" />
+        </div>
+        <div>
+          <label for="persoane">Număr persoane</label>
+          <input type="number" id="persoane" value="1" min="1" step="1" oninput="calculeazaAuto()" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label>
+          <input type="checkbox" id="dus-intors" onchange="calculeazaAuto()" />
+          Calculează dus-întors (x2 km)
+        </label>
+      </div>
+
+      <div class="rezultat">
+        <h2>Rezultat estimat rută</h2>
+        <div class="linii">
+          <div class="cutie-rez">
+            <span>Distanță calculată</span>
+            <strong id="out-km-total">120 km</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Combustibil necesar</span>
+            <strong id="out-litri">7.80 L</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Cost total estimat</span>
+            <strong id="out-cost-total">58.50 lei</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Cost per persoană</span>
+            <strong id="out-cost-pers">58.50 lei</strong>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-primary" onclick="copiazaRezumat('auto')">Copiază rezumatul</button>
+          <button type="button" class="btn-secondary" onclick="reseteazaAuto()">Resetează</button>
+        </div>
+        <p class="nota" id="status-auto">Estimare orientativă bazată pe valorile introduse.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATERIALE -->
+    <section class="card hidden" id="panou-materiale">
+      <h2>Estimare materiale pe suprafață</h2>
+      <p class="sub">Calculează suprafața, adaugă marja de pierderi și află necesarul de bucăți/saci/role.</p>
+
+      <div class="grid-2">
+        <div>
+          <label for="lungime">Lungime (m)</label>
+          <input type="number" id="lungime" value="5" min="0" step="0.1" oninput="calculeazaMateriale()" />
+        </div>
+        <div>
+          <label for="latime">Lățime (m)</label>
+          <input type="number" id="latime" value="4" min="0" step="0.1" oninput="calculeazaMateriale()" />
+        </div>
+        <div>
+          <label for="pierderi">Marjă pierderi / tăieturi (%)</label>
+          <input type="number" id="pierderi" value="10" min="0" max="100" step="1" oninput="calculeazaMateriale()" />
+        </div>
+        <div>
+          <label for="unitate-mp">Suprafață per bucată / sac / rolă (m²)</label>
+          <input type="number" id="unitate-mp" value="1.5" min="0.01" step="0.05" oninput="calculeazaMateriale()" />
+        </div>
+        <div>
+          <label for="pret-unitate">Preț per bucată / sac / rolă (lei)</label>
+          <input type="number" id="pret-unitate" value="65" min="0" step="1" oninput="calculeazaMateriale()" />
+        </div>
+      </div>
+
+      <div class="rezultat">
+        <h2>Rezultat estimat materiale</h2>
+        <div class="linii">
+          <div class="cutie-rez">
+            <span>Suprafață netă</span>
+            <strong id="out-mp-net">20.00 m²</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Suprafață cu pierderi</span>
+            <strong id="out-mp-brut">22.00 m²</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Necesar estimat</span>
+            <strong id="out-bucati">15 buc / saci / role</strong>
+          </div>
+          <div class="cutie-rez">
+            <span>Cost total estimat</span>
+            <strong id="out-cost-mat">975.00 lei</strong>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-primary" onclick="copiazaRezumat('materiale')">Copiază rezumatul</button>
+          <button type="button" class="btn-secondary" onclick="reseteazaMateriale()">Resetează</button>
+        </div>
+        <p class="nota" id="status-materiale">Necesarul de unități este rotunjit în sus la număr întreg.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let ultimulTextCopiat = "";
+
+    function schimbaTab(tab) {
+      const esteAuto = tab === "auto";
+      document.getElementById("tab-auto").classList.toggle("active", esteAuto);
+      document.getElementById("tab-materiale").classList.toggle("active", !esteAuto);
+      document.getElementById("panou-auto").classList.toggle("hidden", !esteAuto);
+      document.getElementById("panou-materiale").classList.toggle("hidden", esteAuto);
+    }
+
+    function calculeazaAuto() {
+      const kmBaza = Math.max(0, parseFloat(document.getElementById("km").value) || 0);
+      const consum = Math.max(0, parseFloat(document.getElementById("consum").value) || 0);
+      const pret = Math.max(0, parseFloat(document.getElementById("pret-litru").value) || 0);
+      const persoane = Math.max(1, parseInt(document.getElementById("persoane").value, 10) || 1);
+      const dusIntors = document.getElementById("dus-intors").checked;
+
+      const kmTotal = dusIntors ? kmBaza * 2 : kmBaza;
+      const litri = (kmTotal * consum) / 100;
+      const costTotal = litri * pret;
+      const costPers = costTotal / persoane;
+
+      document.getElementById("out-km-total").textContent = `${kmTotal.toFixed(0)} km`;
+      document.getElementById("out-litri").textContent = `${litri.toFixed(2)} L`;
+      document.getElementById("out-cost-total").textContent = `${costTotal.toFixed(2)} lei`;
+      document.getElementById("out-cost-pers").textContent = `${costPers.toFixed(2)} lei`;
+
+      ultimulTextCopiat =
+        `Rută: ${kmTotal.toFixed(0)} km | Combustibil: ${litri.toFixed(2)} L | ` +
+        `Cost total: ${costTotal.toFixed(2)} lei | Per persoană (${persoane}): ${costPers.toFixed(2)} lei`;
+    }
+
+    function calculeazaMateriale() {
+      const lungime = Math.max(0, parseFloat(document.getElementById("lungime").value) || 0);
+      const latime = Math.max(0, parseFloat(document.getElementById("latime").value) || 0);
+      const pierderi = Math.max(0, parseFloat(document.getElementById("pierderi").value) || 0);
+      const unitateMp = Math.max(0.01, parseFloat(document.getElementById("unitate-mp").value) || 0.01);
+      const pretUnitate = Math.max(0, parseFloat(document.getElementById("pret-unitate").value) || 0);
+
+      const mpNet = lungime * latime;
+      const mpBrut = mpNet * (1 + pierderi / 100);
+      const bucati = mpBrut > 0 ? Math.ceil(mpBrut / unitateMp) : 0;
+      const costMat = bucati * pretUnitate;
+
+      document.getElementById("out-mp-net").textContent = `${mpNet.toFixed(2)} m²`;
+      document.getElementById("out-mp-brut").textContent = `${mpBrut.toFixed(2)} m²`;
+      document.getElementById("out-bucati").textContent = `${bucati} buc / saci / role`;
+      document.getElementById("out-cost-mat").textContent = `${costMat.toFixed(2)} lei`;
+
+      ultimulTextCopiat =
+        `Suprafață: ${mpNet.toFixed(2)} m² (${mpBrut.toFixed(2)} m² cu ${pierderi}% pierderi) | ` +
+        `Necesar: ${bucati} unități | Cost estimat: ${costMat.toFixed(2)} lei`;
+    }
+
+    function copiazaRezumat(tip) {
+      if (tip === "auto") calculeazaAuto();
+      else calculeazaMateriale();
+
+      const statusEl = document.getElementById(tip === "auto" ? "status-auto" : "status-materiale");
+      if (navigator.clipboard && ultimulTextCopiat) {
+        navigator.clipboard.writeText(ultimulTextCopiat).then(() => {
+          statusEl.textContent = "Rezumatul a fost copiat în clipboard.";
+        }).catch(() => {
+          statusEl.textContent = ultimulTextCopiat;
+        });
+      }
+    }
+
+    function reseteazaAuto() {
+      document.getElementById("km").value = 120;
+      document.getElementById("consum").value = 6.5;
+      document.getElementById("pret-litru").value = 7.50;
+      document.getElementById("persoane").value = 1;
+      document.getElementById("dus-intors").checked = false;
+      calculeazaAuto();
+    }
+
+    function reseteazaMateriale() {
+      document.getElementById("lungime").value = 5;
+      document.getElementById("latime").value = 4;
+      document.getElementById("pierderi").value = 10;
+      document.getElementById("unitate-mp").value = 1.5;
+      document.getElementById("pret-unitate").value = 65;
+      calculeazaMateriale();
+    }
+
+    calculeazaAuto();
+    calculeazaMateriale();
+  </script>
+</body>
+</html>
