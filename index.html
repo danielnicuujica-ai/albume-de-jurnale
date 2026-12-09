@@ -513,7 +513,7 @@
     0 2px 5px rgba(15, 23, 42, 0.10),
     inset 0 1px 2px rgba(15, 23, 42, 0.2);
 }
-/* Fundal ilustrat cu schițe de unelte, chei, frunze și casă pe toată pagina */
+/* Fundal ilustrat mare și clar pe toată pagina + zona colorată de sus */
 body {
   position: relative;
 }
@@ -524,13 +524,32 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 120 120'%3E%3Cg fill='%230f172a' fill-opacity='0.055'%3E%3Cpath d='M15 48l-3 3 5 5 1-1c1.5-1.5 1.5-4 0-5.5zM20 53c-.5-.5-1.2-.5-1.7 0l-5 5c-.5.5-.5 1.2 0 1.7.5.5 1.2.5 1.7 0l5-5c.5-.5.5-1.2 0-1.7z'/%3E%3Cpath d='M85 20l4-4 6 6-4 4-2-1-10 10-2-2 10-10z'/%3E%3Cpath d='M105 45l-4 4-2-2 4-4zm-6 2l-10 10-2-2 10-10z'/%3E%3Cpath d='M12 102h4v8h-4zm2 10l4 4-2 2-4-4z'/%3E%3Cpath d='M50 15c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zm45 75c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z'/%3E%3Cpath d='M105 85l6 6h-12zm-4 7h8v8h-8z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 24px 24px, 24px 24px, 150px 150px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230f172a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.11'%3E%3C!-- Cheie fixă mare --%3E%3Cpath d='M38 28a14 14 0 0 0 18 18l24 24a6 6 0 0 0 8-8L64 38a14 14 0 0 0-18-18l8 8-6 6-10-6z'/%3E%3C!-- Ciocan --%3E%3Cpath d='M165 32h34v12h-12v38h-10V44h-12V32zm34 2l10 5v6l-10 3'/%3E%3C!-- Șurubelniță --%3E%3Cpath d='M120 115l12-12 8 8-12 12zm16-16l22-22 4 4-22 22'/%3E%3C!-- Casă --%3E%3Cpath d='M32 165l28-24 28 24M40 158v32h40v-32M54 190v-18h12v18'/%3E%3C!-- Roată dințată --%3E%3Ccircle cx='185' cy='175' r='14'/%3E%3Ccircle cx='185' cy='175' r='5'/%3E%3Cpath d='M185 153v6m0 32v6m-22-22h6m32 0h6m-36-16l4 4m24 24l4 4m0-32l-4 4m-24 24l-4 4'/%3E%3C!-- Frunză / Grădină --%3E%3Cpath d='M110 225c0-20 18-32 36-32 0 18-12 36-32 36-2 0-4-2-4-4zm0 0l24-24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 
+header {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M38 28a14 14 0 0 0 18 18l24 24a6 6 0 0 0 8-8L64 38a14 14 0 0 0-18-18l8 8-6 6-10-6z'/%3E%3Cpath d='M165 32h34v12h-12v38h-10V44h-12V32zm34 2l10 5v6l-10 3'/%3E%3Cpath d='M120 115l12-12 8 8-12 12zm16-16l22-22 4 4-22 22'/%3E%3Cpath d='M32 165l28-24 28 24M40 158v32h40v-32M54 190v-18h12v18'/%3E%3Ccircle cx='185' cy='175' r='14'/%3E%3Ccircle cx='185' cy='175' r='5'/%3E%3Cpath d='M185 153v6m0 32v6m-22-22h6m32 0h6m-36-16l4 4m24 24l4 4m0-32l-4 4m-24 24l-4 4'/%3E%3Cpath d='M110 225c0-20 18-32 36-32 0 18-12 36-32 36-2 0-4-2-4-4zm0 0l24-24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+
+.header-inner,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
 header,
 main,
 footer {
