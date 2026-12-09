@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listă de Verificare — Albume de Jurnale</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1a6b57;
+      --accent-dark: #134e40;
+      --border: #cbd5e1;
+      --soft: #eef5f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow:
+        0 10px 24px rgba(15, 23, 42, 0.10),
+        0 3px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    p.sub {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tab-btn,
+    .btn-primary,
+    .btn-secondary {
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.18),
+        0 6px 12px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .tab-btn {
+      background: #f8fafc;
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .tab-btn:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn:active,
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+    }
+
+    .progres-bar {
+      margin-top: 14px;
+      background: var(--soft);
+      border: 1px solid #b7d7ca;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    ul.lista {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    li.item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    li.item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+      flex: 1;
+      font-weight: 500;
+    }
+
+    li.item.gata label span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .btn-sterge {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-sterge:hover {
+      color: #991b1b;
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nota {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="top-link" href="index.html">← Înapoi la Albume de Jurnale</a>
+
+    <section class="card">
+      <h1>Liste de Verificare Rapide</h1>
+      <p class="sub">Bifează pașii pe măsură ce îi rezolvi, adaugă puncte proprii și copiază lista când ai nevoie.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-auto" onclick="schimbaLista('auto')">1. Drumuri & Auto</button>
+        <button type="button" class="tab-btn" id="tab-casa" onclick="schimbaLista('casa')">2. Casă & Întreținere</button>
+        <button type="button" class="tab-btn" id="tab-gradina" onclick="schimbaLista('gradina')">3. Grădină & Unelte</button>
+      </div>
+
+      <div class="progres-bar">
+        <span id="titlu-lista">Drumuri & Auto (sezon rece)</span>
+        <span id="progres-text">0 / 6 bifate</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <form class="add-row" onsubmit="adaugaElement(event)">
+        <input type="text" id="input-element" placeholder="Adaugă un punct nou pe listă (ex. Verificat lichid parbriz)..." maxlength="160" />
+        <button type="submit" class="btn-primary">Adaugă</button>
+      </form>
+
+      <ul class="lista" id="lista-elemente"></ul>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="copiazaLista()">Copiază lista</button>
+        <button type="button" class="btn-secondary" onclick="reseteazaLista()">Resetează lista</button>
+      </div>
+      <p class="nota" id="status-lista">Modificările se salvează automat în browser.</p>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "albume_jurnale_checklist_v1";
+
+    const LISTE_IMPLICITE = {
+      auto: {
+        titlu: "Drumuri & Auto (sezon rece)",
+        elemente: [
+          { text: "Verificat presiunea și starea anvelopelor (inclusiv roata de rezervă)", bifat: false },
+          { text: "Completat lichidul de parbriz rezistent la îngheț", bifat: false },
+          { text: "Curățat farurile, geamurile și lamelele ștergătoarelor", bifat: false },
+          { text: "Verificat bateria și cablurile de pornire", bifat: false },
+          { text: "Pregătit racleta, peria de zăpadă și lanterna în portbagaj", bifat: false },
+          { text: "Verificat nivelul de combustibil înainte de plecare", bifat: false }
+        ]
+      },
+      casa: {
+        titlu: "Casă & Întreținere",
+        elemente: [
+          { text: "Verificat etanșarea ușilor și ferestrelor la curenții de aer", bifat: false },
+          { text: "Aerisit caloriferele și verificat funcționarea surselor de încălzire", bifat: false },
+          { text: "Verificat să nu existe infiltrații sau umezeală în zonele sensibile", bifat: false },
+          { text: "Verificat tabloul electric, prizele și iluminatele de acces", bifat: false },
+          { text: "Organizat stocul de consumabile și produse de curățenie", bifat: false }
+        ]
+      },
+      gradina: {
+        titlu: "Grădină & Unelte",
+        elemente: [
+          { text: "Curățat pământul și resturile vegetale de pe unelte după folosire", bifat: false },
+          { text: "Uscat și uns cu un strat subțire de ulei părțile metalice expuse", bifat: false },
+          { text: "Verificat ascuțimea lamelor de tăiere și starea mânerelor", bifat: false },
+          { text: "Golit și pus la adăpost furtunurile și recipientele care pot îngheța", bifat: false },
+          { text: "Așezat sculele și uneltele ordonat în spațiul de depozitare", bifat: false }
+        ]
+      }
+    };
+
+    let listaCurenta = "auto";
+    let dateListe = incarcaDate();
+
+    function clonaImplicite() {
+      return JSON.parse(JSON.stringify(LISTE_IMPLICITE));
+    }
+
+    function incarcaDate() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return clonaImplicite();
+        const parsed = JSON.parse(raw);
+        const baza = clonaImplicite();
+        ["auto", "casa", "gradina"].forEach((cheie) => {
+          if (parsed[cheie] && Array.isArray(parsed[cheie].elemente)) {
+            baza[cheie].elemente = parsed[cheie].elemente;
+          }
+        });
+        return baza;
+      } catch (e) {
+        return clonaImplicite();
+      }
+    }
+
+    function salveazaDate() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dateListe));
+      } catch (e) {}
+    }
+
+    function schimbaLista(cheie) {
+      listaCurenta = cheie;
+      ["auto", "casa", "gradina"].forEach((id) => {
+        document.getElementById("tab-" + id).classList.toggle("active", id === cheie);
+      });
+      document.getElementById("status-lista").textContent = "Modificările se salvează automat în browser.";
+      randeazaLista();
+    }
+
+    function randeazaLista() {
+      const listaObj = dateListe[listaCurenta];
+      const ul = document.getElementById("lista-elemente");
+      ul.innerHTML = "";
+
+      listaObj.elemente.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "item" + (item.bifat ? " gata" : "");
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(item.bifat);
+        checkbox.addEventListener("change", () => {
+          dateListe[listaCurenta].elemente[index].bifat = checkbox.checked;
+          salveazaDate();
+          randeazaLista();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = item.text;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+
+        const btnSterge = document.createElement("button");
+        btnSterge.type = "button";
+        btnSterge.className = "btn-sterge";
+        btnSterge.textContent = "Șterge";
+        btnSterge.addEventListener("click", () => {
+          dateListe[listaCurenta].elemente.splice(index, 1);
+          salveazaDate();
+          randeazaLista();
+        });
+
+        li.appendChild(label);
+        li.appendChild(btnSterge);
+        ul.appendChild(li);
+      });
+
+      const total = listaObj.elemente.length;
+      const bifate = listaObj.elemente.filter((x) => x.bifat).length;
+      document.getElementById("titlu-lista").textContent = listaObj.titlu;
+      document.getElementById("progres-text").textContent = `${bifate} / ${total} bifate`;
+    }
+
+    function adaugaElement(event) {
+      event.preventDefault();
+      const input = document.getElementById("input-element");
+      const text = input.value.trim();
+      if (!text) return;
+
+      dateListe[listaCurenta].elemente.push({ text, bifat: false });
+      input.value = "";
+      salveazaDate();
+      randeazaLista();
+    }
+
+    function reseteazaLista() {
+      dateListe[listaCurenta] = JSON.parse(JSON.stringify(LISTE_IMPLICITE[listaCurenta]));
+      salveazaDate();
+      document.getElementById("status-lista").textContent = "Lista a fost resetată la valorile inițiale.";
+      randeazaLista();
+    }
+
+    function copiazaLista() {
+      const listaObj = dateListe[listaCurenta];
+      const linii = listaObj.elemente.map((x) => `${x.bifat ? "[x]" : "[ ]"} ${x.text}`);
+      const textFinal = `${listaObj.titlu}\n` + linii.join("\n");
+      const statusEl = document.getElementById("status-lista");
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textFinal).then(() => {
+          statusEl.textContent = "Lista a fost copiată în clipboard.";
+        }).catch(() => {
+          statusEl.textContent = textFinal;
+        });
+      }
+    }
+
+    randeazaLista();
+  </script>
+</body>
+</html>
